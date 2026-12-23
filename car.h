@@ -1,7 +1,5 @@
-#include <stdlib.h>   
 #include <stdio.h>
 #include <string.h>
-#include "list.h"
 
 
 struct Car{
@@ -43,19 +41,19 @@ void carPrint(Car* car){
     printf("Brand: %s\tModel: %s\tEngine Displacement: %.2f\tPrice: %.2f\n", car->brand, car->model, car->engine_displacement, car->price);
 }
 
-int main(){
-    Car *car1 = carCreate("Toyota", "Camry", 2.5, 30000);
-    Car *car2 = carCreate("Lada", "Niva", 1.5, 5000);
+// int main(){
+//     Car *car1 = carCreate("Toyota", "Camry", 2.5, 30000);
+//     Car *car2 = carCreate("Lada", "Niva", 1.5, 5000);
 
-    List* list = listCreate();
+//     List* list = listCreate();
     
-    listPush(list, car1);
-    listPush(list, car2);
+//     listPush(list, car1);
+//     listPush(list, car2);
     
-    carPrint(car1);
-    carPrint(car2);
+//     carPrint(car1);
+//     carPrint(car2);
 
-    return 0;
-}
+//     return 0;
+// }
 
 

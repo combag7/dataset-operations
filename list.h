@@ -33,6 +33,7 @@ void listPush(List* list, void* object){
         }
         last->next = malloc(sizeof(ListElem));
         last->next->data = object;
+        last->next->next = NULL;
     }
 }
 
