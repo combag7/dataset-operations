@@ -36,7 +36,7 @@ int listPush(List* list, void* object){
     if(newElem == NULL) return 0;
     newElem->data = object;
     newElem->next = NULL;
-    
+
     if(list->root == NULL){
         list->root = newElem;
     } else {
@@ -48,6 +48,30 @@ int listPush(List* list, void* object){
     }
     return 1;
 }
+
+void* listPopItem(List* list, size_t index){
+    if (list==NULL || list->root == NULL) return NULL;
+    ListElem* current = list->root;
+    ListElem* previous = NULL;
+    
+    size_t count = 0;
+    while (current != NULL && count < index){
+        previous = current;
+        current = current->next;
+        count++;
+    }
+    if (current == NULL) return NULL;
+    
+    if (previous == NULL){
+        list->root = current->next;
+    } else {
+        previous->next = current->next; 
+    }
+    void* data = current->data;
+    free(current);
+    return data;
+}
+
 
 size_t listCount(List* list){
     if(list == NULL) return 0;

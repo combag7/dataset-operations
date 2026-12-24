@@ -112,6 +112,20 @@ int addEntry(List* database, Car* car){
 }
 
 
+void deleteEntry(List* database, size_t entry_idx){
+    if (database == NULL) return;
+
+    Car* car = (Car*)listPopItem(database, entry_idx);
+    if (car == NULL){
+        printf("Invalid index.\n");
+        return;
+    }
+    carDelete(car);
+    printf("Entry deleted sucessfully!\n");
+
+}
+
+
 int main()
 {   
     List* carDatabase = loadDatabase("dataset_cars.csv");
@@ -126,6 +140,16 @@ int main()
     Car *newCar = carCreate("Mazda", "MX-5 Miata", 1.6, 30000);
     addEntry(carDatabase, newCar);
 
+    printf("Now there're %zu rows\n", listCount(carDatabase));
+    displayDatabase(carDatabase, (nrows+1));
+
+    // Delete car object 
+    deleteEntry(carDatabase, 2);
+    printf("Now there're %zu rows\n", listCount(carDatabase));
+    displayDatabase(carDatabase, (nrows+1));
+
+    // Delete first car object
+    deleteEntry(carDatabase, 0);
     printf("Now there're %zu rows\n", listCount(carDatabase));
     displayDatabase(carDatabase, (nrows+1));
 
