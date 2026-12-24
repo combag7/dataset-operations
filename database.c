@@ -80,18 +80,55 @@ void displayDatabase(List* list, int nrows){
         current = current->next; 
         count++;
     }
+    printf("\n");
 }
+
+
+void deleteDatabase(List* database){
+    if (database==NULL) return;
+
+    ListElem* current = database->root;
+    while(current != NULL){
+        Car* car = (Car*)current->data;
+        carDelete(car);
+        current = current->next;
+    }
+    listDelete(database);
+    printf("Database deleted successfully!\n");
+}
+
+
+int addEntry(List* database, Car* car){
+    if (database ==NULL){
+        printf("Cannot add entry: the database might be empty or not loaded.\n");
+        return 0;
+    }
+    if(!listPush(database, car)){
+        carDelete(car);
+        printf("Failed to add entry to the database.\n");
+        return 0;
+    }
+    return 1;
+}
+
 
 int main()
 {   
-    List* carList = loadDatabase("dataset_cars.csv");
+    List* carDatabase = loadDatabase("dataset_cars.csv");
     
-    printf("Number of cars in the database: %zu\n", listCount(carList));
+    printf("Number of cars in the database: %zu\n", listCount(carDatabase));
     
-    int nrows = -1;
+    int nrows = 15;
     printf("Displaying the first %d entries of the database:\n", nrows);
-    displayDatabase(carList, nrows);
+    displayDatabase(carDatabase, nrows);
 
-    listDelete(carList);
+    // create Car object
+    Car *newCar = carCreate("Mazda", "MX-5 Miata", 1.6, 30000);
+    addEntry(carDatabase, newCar);
+
+    printf("Now there're %zu rows\n", listCount(carDatabase));
+    displayDatabase(carDatabase, (nrows+1));
+
+    deleteDatabase(carDatabase);
     return 0;
 }

@@ -18,23 +18,35 @@ List* listCreate(){
 }
 
 void listDelete(List* list){
+    if(list==NULL) return;
+
+    ListElem* current = list->root;
+    while(current != NULL){
+        ListElem* next = current->next;
+        free(current);
+        current = next;
+    }
     free(list);
 }
 
-void listPush(List* list, void* object){
+int listPush(List* list, void* object){
+    if (list == NULL || object == NULL) return 0;
+
+    ListElem* newElem = malloc(sizeof(ListElem));
+    if(newElem == NULL) return 0;
+    newElem->data = object;
+    newElem->next = NULL;
+    
     if(list->root == NULL){
-        list->root = malloc(sizeof(ListElem));
-        list->root->next = NULL;
-        list->root->data = object;
+        list->root = newElem;
     } else {
         ListElem* last = list->root;
         while(last->next){
             last = last->next;
         }
-        last->next = malloc(sizeof(ListElem));
-        last->next->data = object;
-        last->next->next = NULL;
+        last->next = newElem;
     }
+    return 1;
 }
 
 size_t listCount(List* list){
