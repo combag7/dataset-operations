@@ -47,7 +47,7 @@ List* loadDatabase(const char* filename){
 
         // create Car object
         Car *car = carCreate(brand, model, displacement, price);
-        carPrint(car);
+        // carPrint(car);
         listPush(list, car);
     }
 
@@ -56,10 +56,42 @@ List* loadDatabase(const char* filename){
 }
 
 
+void displayDatabase(List* list, int nrows){
+    if (list == NULL){
+        printf("Cannot display database: the database might be empty or not loaded.\n");
+        return;
+    }
+
+    if (list->root == NULL){
+        printf("Cannot display database: the database might be empty or not loaded.\n");
+        return;
+    }
+
+    if (nrows < 0){
+        printf("Invalid number of rows to display. Please, provide a non-negative integer.\n");
+        return;
+    }
+
+    ListElem* current = list->root;
+    int count = 0;
+
+    while (current != NULL && count < nrows) {
+        carPrint((Car*)current->data);
+        current = current->next; 
+        count++;
+    }
+}
+
 int main()
 {   
     List* carList = loadDatabase("dataset_cars.csv");
-    printf("Number of cars in the database: %d\n", listCount(carList));
+    
+    printf("Number of cars in the database: %zu\n", listCount(carList));
+    
+    int nrows = -1;
+    printf("Displaying the first %d entries of the database:\n", nrows);
+    displayDatabase(carList, nrows);
+
     listDelete(carList);
     return 0;
 }
